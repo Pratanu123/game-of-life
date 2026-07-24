@@ -1,15 +1,16 @@
 <?php
 
 namespace App;
-use App\Universe;
 
 final class Game
 {
     private Universe $universe;
+    private Rule $rule;
 
     public function __construct()
     {
         $this->universe = new Universe();
+        $this->rule = new Rule();
     }
 
     public function run(): void
@@ -45,31 +46,15 @@ final class Game
 
         for ($row = 0; $row < $height; $row++) {
             for ($column = 0; $column < $width; $column++) {
-                $cell = $this->universe->getCell($row, $column);
-                $aliveNeighbours = $this->countAliveNeighbours($row, $column);
-
-                $nextState = $cell->isAlive()
-                    ? $aliveNeighbours === 2 || $aliveNeighbours === 3
-                    : $aliveNeighbours === 3;
-
-                $nextUniverse->setCellState($row, $column, $nextState);
+                $nextUniverse->setCellState(
+                    $row,
+                    $column,
+                    $this->rule->nextState($this->universe, $row, $column)
+                );
             }
         }
 
         $this->universe = $nextUniverse;
-    }
-
-    private function countAliveNeighbours(int $row, int $column): int
-    {
-        $aliveCount = 0;
-
-        foreach ($this->universe->getNeighbours($row, $column) as $neighbour) {
-            if ($neighbour->isAlive()) {
-                $aliveCount++;
-            }
-        }
-
-        return $aliveCount;
     }
 
     private function printBoard(string $label): void
