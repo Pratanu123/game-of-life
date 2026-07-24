@@ -6,22 +6,24 @@ final class Game
 {
     private Universe $universe;
     private Rule $rule;
+    private ConsoleRenderer $renderer;
 
     public function __construct()
     {
         $this->universe = new Universe();
         $this->rule = new Rule();
+        $this->renderer = new ConsoleRenderer();
     }
 
     public function run(): void
     {
         $this->seedGlider();
 
-        $this->printBoard('Original Array');
+        $this->renderer->render(0, $this->universe);
 
         for ($generation = 0; $generation < 5; $generation++) {
             $this->advance();
-            $this->printBoard('Changed Array');
+            $this->renderer->render($generation + 1, $this->universe);
         }
     }
 
@@ -55,27 +57,5 @@ final class Game
         }
 
         $this->universe = $nextUniverse;
-    }
-
-    private function printBoard(string $label): void
-    {
-        $height = $this->universe->getHeight();
-        $width = $this->universe->getWidth();
-
-        echo $label . PHP_EOL;
-        echo '[' . PHP_EOL;
-
-        for ($row = 0; $row < $height; $row++) {
-            $values = [];
-
-            for ($column = 0; $column < $width; $column++) {
-                $values[] = $this->universe->getCell($row, $column)->isAlive() ? '1' : '0';
-            }
-
-            $suffix = $row === $height - 1 ? '' : ',';
-            echo '  [' . implode(', ', $values) . ']' . $suffix . PHP_EOL;
-        }
-
-        echo ']' . PHP_EOL . PHP_EOL;
     }
 }
