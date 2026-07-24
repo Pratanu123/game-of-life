@@ -14,6 +14,7 @@ final class Universe
 
     public function __construct()
     {
+        // The board is fixed in size for this assignment, so the storage is built up front.
         for ($row = 0; $row < self::HEIGHT; $row++) {
             for ($column = 0; $column < self::WIDTH; $column++) {
                 $this->cells[$row][$column] = new Cell();

@@ -21,23 +21,25 @@ final class Game
     {
         $this->gliderPattern->seed($this->universe);
 
+        // Rendering stays outside the simulation loop so the game logic remains easy to follow.
         $this->renderer->render(0, $this->universe);
 
         for ($generation = 0; $generation < 5; $generation++) {
-            $this->advance();
+            $this->buildNextGeneration();
             $this->renderer->render($generation + 1, $this->universe);
         }
     }
 
-    private function advance(): void
+    private function buildNextGeneration(): void
     {
-        $nextUniverse = new Universe();
-        $height = $this->universe->getHeight();
-        $width = $this->universe->getWidth();
+        // A separate board is required so every cell is evaluated against the same generation.
+        $nextGeneration = new Universe();
+        $boardHeight = $this->universe->getHeight();
+        $boardWidth = $this->universe->getWidth();
 
-        for ($row = 0; $row < $height; $row++) {
-            for ($column = 0; $column < $width; $column++) {
-                $nextUniverse->setCellState(
+        for ($row = 0; $row < $boardHeight; $row++) {
+            for ($column = 0; $column < $boardWidth; $column++) {
+                $nextGeneration->setCellState(
                     $row,
                     $column,
                     $this->rule->nextState($this->universe, $row, $column)
@@ -45,6 +47,6 @@ final class Game
             }
         }
 
-        $this->universe = $nextUniverse;
+        $this->universe = $nextGeneration;
     }
 }

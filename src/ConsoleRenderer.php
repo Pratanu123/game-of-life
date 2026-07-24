@@ -4,23 +4,23 @@ namespace App;
 
 final class ConsoleRenderer
 {
-    public function render(int $generation, Universe $universe): void
+    public function render(int $generationNumber, Universe $universe): void
     {
-        $height = $universe->getHeight();
-        $width = $universe->getWidth();
+        $boardHeight = $universe->getHeight();
+        $boardWidth = $universe->getWidth();
 
-        echo 'Generation ' . $generation . PHP_EOL;
+        echo 'Generation ' . $generationNumber . PHP_EOL;
         echo '[' . PHP_EOL;
 
-        for ($row = 0; $row < $height; $row++) {
-            $values = [];
+        for ($row = 0; $row < $boardHeight; $row++) {
+            $rowValues = [];
 
-            for ($column = 0; $column < $width; $column++) {
-                $values[] = $universe->getCell($row, $column)->isAlive() ? 'O' : '.';
+            for ($column = 0; $column < $boardWidth; $column++) {
+                $rowValues[] = $universe->getCell($row, $column)->isAlive() ? 'O' : '1';
             }
 
-            $suffix = $row === $height - 1 ? '' : ',';
-            echo '  [' . implode(', ', $values) . ']' . $suffix . PHP_EOL;
+            $suffix = $row === $boardHeight - 1 ? '' : ',';
+            echo '  [' . implode(', ', $rowValues) . ']' . $suffix . PHP_EOL;
         }
 
         echo ']' . PHP_EOL . PHP_EOL;

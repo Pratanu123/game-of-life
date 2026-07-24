@@ -4,21 +4,22 @@ namespace App;
 
 final class Rule
 {
+    // The rule object stays stateless so one instance can be reused for every cell.
     public function nextState(Universe $universe, int $row, int $column): bool
     {
         $cell = $universe->getCell($row, $column);
-        $liveNeighbours = $this->countLiveNeighbours($universe, $row, $column);
+        $liveNeighbourCount = $this->countLiveNeighbours($universe, $row, $column);
 
         if ($cell->isAlive()) {
-            return $liveNeighbours === 2 || $liveNeighbours === 3;
+            return $liveNeighbourCount === 2 || $liveNeighbourCount === 3;
         }
 
-        return $liveNeighbours === 3;
+        return $liveNeighbourCount === 3;
     }
 
     private function countLiveNeighbours(Universe $universe, int $row, int $column): int
     {
-        $liveNeighbours = 0;
+        $liveNeighbourCount = 0;
 
         for ($rowOffset = -1; $rowOffset <= 1; $rowOffset++) {
             for ($columnOffset = -1; $columnOffset <= 1; $columnOffset++) {
@@ -34,12 +35,12 @@ final class Rule
                 }
 
                 if ($universe->getCell($neighbourRow, $neighbourColumn)->isAlive()) {
-                    $liveNeighbours++;
+                    $liveNeighbourCount++;
                 }
             }
         }
 
-        return $liveNeighbours;
+        return $liveNeighbourCount;
     }
 
     private function isWithinBounds(Universe $universe, int $row, int $column): bool
